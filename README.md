@@ -1,39 +1,51 @@
-# IT Support & Active Directory Lab Project
+# IT Support & Enterprise Infrastructure Lab
 
 ## Overview
-This project demonstrates hands-on experience with Active Directory administration, help-desk support workflows, and PowerShell automation.  
-It is designed to reflect real-world entry-level IT and help-desk responsibilities rather than theoretical learning.
+This project demonstrates hands-on experience with enterprise-level IT infrastructure, including Active Directory, DNS, DHCP, help-desk workflows, and PowerShell automation.
 
-The lab was built using a Windows Server Domain Controller and focuses on user management, security groups, troubleshooting, and ticket-based IT support.
+The lab simulates a real-world entry-level IT environment using a Windows Server Domain Controller and client machine. It focuses on identity management, network services, troubleshooting, and ticket-based support scenarios.
+
+The goal of this project is to demonstrate practical, job-ready IT skills rather than theoretical knowledge.
 
 ---
 
 ## Environment
 - Windows Server (Domain Controller – DC01)
 - Active Directory Domain: `corp.local`
+- Client Machine (LAB-CL01)
+- Network: `192.168.10.0/24`
 - Virtualization: Hyper-V
-- Tools Used:
-  - Active Directory Users and Computers (ADUC)
-  - Group Policy Management
-  - PowerShell
+- Core Services Configured:
+  - Active Directory Domain Services (AD DS)
+  - DNS Server
+  - DHCP Server
+
+Tools Used:
+- Active Directory Users and Computers (ADUC)
+- DNS Manager
+- DHCP Manager
+- Group Policy Management
+- PowerShell
 
 ---
 
 ## Project Structure
-01-Active-Directory → Active Directory setup, OUs, users, groups (Completed)
-02-PowerShell → Help-desk automation scripts (Completed)
-03-Networking → Networking fundamentals (Planned)
-04-Linux-Basics → Linux command-line fundamentals (Planned)
-05-Troubleshooting → General IT troubleshooting scenarios (Planned)
+
+01-Active-Directory → Domain setup, OUs, users, groups (Completed)  
+02-PowerShell → Help-desk automation scripts (Completed)  
+03-Networking → DNS and DHCP configuration (Completed)  
+04-Linux-Basics → Linux command-line fundamentals (Planned)  
+05-Troubleshooting → IT troubleshooting scenarios (Planned)  
 06-Ticket-Driven-IT-Support → Realistic help-desk tickets (Completed)
-Screenshots → Evidence of completed tasks
+
+Each folder contains structured documentation and supporting screenshots.
 
 ---
 
 ## Active Directory Administration
 - Installed and configured Active Directory Domain Services
-- Created and promoted a Domain Controller (`corp.local`)
-- Designed a scalable Organizational Unit (OU) structure
+- Promoted DC01 as Domain Controller for `corp.local`
+- Designed scalable Organizational Unit (OU) structure
 - Created department-based users and security groups
 - Managed group membership following best practices
 
@@ -44,11 +56,34 @@ Documentation:
 
 ---
 
+## DNS Server Configuration
+- Verified Forward Lookup Zone (`corp.local`)
+- Created A records for internal resources
+- Tested name resolution using `nslookup`
+- Validated client-server DNS communication
+
+Documentation:
+- `03-Networking/DNS/README.md`
+
+---
+
+## DHCP Server Configuration
+- Installed and authorized DHCP Server
+- Created DHCP scope (192.168.10.100 – 192.168.10.200)
+- Configured DNS server and domain options
+- Converted client from static IP to automatic IP assignment
+- Verified successful lease using `ipconfig /all`
+
+Documentation:
+- `03-Networking/DHCP/README.md`
+
+---
+
 ## Ticket-Driven IT Support (Real Scenarios)
 
 ### Ticket 001 – Account Lockout & Password Reset
 - Diagnosed account lockout caused by domain lockout policy
-- Unlocked the user account and reset the password
+- Unlocked user account and reset password
 - Verified resolution in Active Directory
 
 File:
@@ -57,9 +92,9 @@ File:
 ---
 
 ### Ticket 002 – User Access Issue (Group Membership)
-- User was able to log in but could not access required resources
+- User could log in but lacked resource access
 - Identified missing security group membership
-- Resolved the issue by adding the user to the correct group
+- Added user to correct group and verified access
 
 File:
 - `06-Ticket-Driven-IT-Support/Ticket-002-Group-Membership-Issue.md`
@@ -67,13 +102,12 @@ File:
 ---
 
 ## PowerShell Automation
-Automated common help-desk tasks to improve efficiency and reduce manual administrative effort.
 
 ### Script: Reset-And-Unlock-User.ps1
-- Unlocks an Active Directory user account
-- Resets the user password
-- Optionally forces password change at next logon
-- Verifies account status after execution
+- Unlocks Active Directory user accounts
+- Resets passwords
+- Forces password change at next logon
+- Verifies account status post-execution
 
 Files:
 - `02-PowerShell/Reset-And-Unlock-User.ps1`
@@ -83,6 +117,8 @@ Files:
 
 ## Skills Demonstrated
 - Active Directory administration
+- DNS configuration and name resolution
+- DHCP configuration and IP automation
 - Organizational Unit (OU) design
 - User and security group management
 - Account lockout troubleshooting
@@ -90,13 +126,18 @@ Files:
 - PowerShell automation
 - Help-desk ticket documentation
 - Structured IT troubleshooting methodology
+- Enterprise network service integration
 
 ---
 
 ## Roadmap
-Future updates will expand this lab with networking fundamentals, Linux basics, and additional troubleshooting scenarios to further simulate real-world IT environments.
+Future updates will include:
+- Group Policy security configurations
+- File server and shared folder permissions
+- Advanced troubleshooting scenarios
+- Linux system administration fundamentals
 
 ---
 
 ## Notes
-This project was created as a practical learning lab to simulate tasks commonly handled by entry-level IT and help-desk professionals in enterprise environments.
+This lab project was created to simulate real-world tasks handled by entry-level IT Support and Help Desk professionals in enterprise environments. It is continuously updated to reflect practical skill development.
