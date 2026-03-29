@@ -1,26 +1,37 @@
 # IT Support & Enterprise Infrastructure Lab
 
 ## Overview
-This project demonstrates hands-on experience with enterprise-level IT infrastructure, including Active Directory, DNS, DHCP, help-desk workflows, and PowerShell automation.
+This project demonstrates hands-on experience with enterprise-level IT infrastructure, including Active Directory, DNS, DHCP, file server configuration, Group Policy, help-desk workflows, and PowerShell automation.
 
-The lab simulates a real-world entry-level IT environment using a Windows Server Domain Controller and client machine. It focuses on identity management, network services, troubleshooting, and ticket-based support scenarios.
+The lab simulates a real-world entry-level IT environment using a Windows Server Domain Controller and client machine. It focuses on identity management, network services, centralized control, troubleshooting, and ticket-based support scenarios.
 
 The goal of this project is to demonstrate practical, job-ready IT skills rather than theoretical knowledge.
 
 ---
 
 ## Environment
-- Windows Server (Domain Controller – DC01)
-- Active Directory Domain: `corp.local`
-- Client Machine (LAB-CL01)
-- Network: `192.168.10.0/24`
-- Virtualization: Hyper-V
-- Core Services Configured:
-  - Active Directory Domain Services (AD DS)
-  - DNS Server
-  - DHCP Server
 
-Tools Used:
+### Phase 1
+- Windows Server (Domain Controller – LAB-DC01)
+- Active Directory Domain: `corp.local`
+- Client Machine: LAB-CL01
+- Network: `192.168.10.0/24`
+
+### Phase 2
+- File Server: LAB-FS01
+- Client Machine: LAB-CL02
+- Domain Controller: LAB-DC01
+- Network: `192.168.10.0/24`
+
+### Virtualization
+- Hyper-V
+
+### Core Services Configured
+- Active Directory Domain Services (AD DS)
+- DNS Server
+- DHCP Server
+
+### Tools Used
 - Active Directory Users and Computers (ADUC)
 - DNS Manager
 - DHCP Manager
@@ -35,8 +46,9 @@ Tools Used:
 02-PowerShell → Help-desk automation scripts (Completed)  
 03-Networking → DNS and DHCP configuration (Completed)  
 04-Linux-Basics → Linux command-line fundamentals (Planned)  
-05-Troubleshooting → IT troubleshooting scenarios (Planned)  
-06-Ticket-Driven-IT-Support → Realistic help-desk tickets (Completed)
+05-Troubleshooting → IT troubleshooting scenarios (Completed)  
+06-Ticket-Driven-IT-Support → Realistic help-desk tickets (Completed)  
+07-Enterprise-Environment → File server, drive mapping, Group Policy (Completed)
 
 Each folder contains structured documentation and supporting screenshots.
 
@@ -44,7 +56,7 @@ Each folder contains structured documentation and supporting screenshots.
 
 ## Active Directory Administration
 - Installed and configured Active Directory Domain Services
-- Promoted DC01 as Domain Controller for `corp.local`
+- Promoted LAB-DC01 as Domain Controller for `corp.local`
 - Designed scalable Organizational Unit (OU) structure
 - Created department-based users and security groups
 - Managed group membership following best practices
@@ -79,6 +91,28 @@ Documentation:
 
 ---
 
+## Enterprise Environment (Phase 2)
+
+### File Server & Access Control
+- Configured centralized file server on LAB-FS01
+- Created department-based shared folders
+- Implemented role-based access using security groups
+- Configured share and NTFS permissions
+- Validated authorized and unauthorized access
+
+### Network Drive Mapping
+- Mapped shared folders as network drives for users
+- Configured persistent access using drive letters
+- Improved accessibility to shared resources
+
+### Group Policy (GPO)
+- Implemented centralized configuration using Group Policy
+- Applied department-based wallpaper policies
+- Linked GPOs to Organizational Units
+- Verified policy application on client systems
+
+---
+
 ## Ticket-Driven IT Support (Real Scenarios)
 
 ### Ticket 001 – Account Lockout & Password Reset
@@ -101,6 +135,16 @@ File:
 
 ---
 
+## Troubleshooting
+
+### Remote Desktop Access Issue
+- Encountered RDP login failure for domain user (`corp\it.admin`)
+- Identified missing Remote Desktop permissions
+- Implemented group-based solution using `RDP-Users`
+- Successfully restored remote access
+
+---
+
 ## PowerShell Automation
 
 ### Script: Reset-And-Unlock-User.ps1
@@ -117,24 +161,23 @@ Files:
 
 ## Skills Demonstrated
 - Active Directory administration
-- DNS configuration and name resolution
-- DHCP configuration and IP automation
-- Organizational Unit (OU) design
-- User and security group management
-- Account lockout troubleshooting
-- Group-based access control
+- DNS configuration and troubleshooting
+- DHCP configuration and IP management
+- File server configuration and permissions
+- Role-based access control (RBAC)
+- Network drive mapping
+- Group Policy implementation
 - PowerShell automation
-- Help-desk ticket documentation
-- Structured IT troubleshooting methodology
+- Help-desk ticket handling
+- Troubleshooting and problem resolution
 - Enterprise network service integration
 
 ---
 
 ## Roadmap
 Future updates will include:
-- Group Policy security configurations
-- File server and shared folder permissions
-- Advanced troubleshooting scenarios
+- Advanced Group Policy configurations
+- Additional troubleshooting scenarios
 - Linux system administration fundamentals
 
 ---
